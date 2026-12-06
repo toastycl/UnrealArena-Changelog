@@ -1,6 +1,6 @@
 import json, os, re, pathlib, urllib.request, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-AREAS = {"RankedBOT","Game Server","Maps","PUGBOT","AimTrainer","Website","Infrastructure"}
+AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","PUGBOT","AimTrainer","Website","Infrastructure"}
 TYPES = {"New Feature","Improvement","Bug Fix","Balance","Infrastructure","Maintenance","Removed"}
 def validate(note, ident):
     fields = ("date","area","type","title","summary")
@@ -36,6 +36,9 @@ def main():
         ident=note["id"]
         if not isinstance(ident,str) or not ident: raise ValueError("Missing ID")
         merged[ident]=validate(note,ident)
+    # Exclude entries not intended for the public feed.
+    for ident in ("toastycl/rankedbot-unrealarena#10", "toastycl/rankedbot-unrealarena#14"):
+        merged.pop(ident, None)
     entries=sorted(merged.values(),key=lambda e:(e["date"],e["id"]),reverse=True)
     (ROOT/"site/updates.json").write_text(json.dumps(entries,ensure_ascii=False,indent=2)+"\n")
 if __name__=="__main__": main()
