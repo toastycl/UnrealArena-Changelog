@@ -1,0 +1,42 @@
+[
+  {
+    "id": "welcome-logo",
+    "date": "2026-12-03",
+    "area": "Game Server",
+    "type": "New Feature",
+    "title": "Unreal Arena welcome logo",
+    "summary": "Introduced the official community logo to the in-game welcome screen."
+  },
+  {
+    "id": "promote-queue",
+    "date": "2026-12-04",
+    "area": "RankedBOT",
+    "type": "Improvement",
+    "title": "PUG promotion queue",
+    "summary": "Promotion messages now show the players waiting in the queue."
+  },
+  {
+    "id": "versus",
+    "date": "2026-11-25",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Head-to-head player statistics",
+    "summary": "Use /versus to compare players, capture ratios, map performance and team chemistry."
+  },
+  {
+    "id": "overtime",
+    "date": "2026-11-02",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "Overtime match notifications",
+    "summary": "Match notifications now include overtime and preserve the final flag event before the game ends."
+  },
+  {
+    "id": "hud",
+    "date": "2026-11-16",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "Flag carrier HUD",
+    "summary": "The HUD now displays flag-carrier area information."
+  }
+]
