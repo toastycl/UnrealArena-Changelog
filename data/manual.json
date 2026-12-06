@@ -185,18 +185,18 @@
   },
   {
     "id": "ua-custom-flags",
-    "date": "2026-12-06",
+    "date": "2026-10-26",
     "area": "Server Customizations",
     "type": "New Feature",
     "title": "Unreal Arena custom flags",
-    "summary": "Our servers feature custom red and blue team flags with Unreal Arena branding. Added to the changelog today; original implementation date not recorded."
+    "summary": "Our servers feature custom red and blue team flags with Unreal Arena branding."
   },
   {
     "id": "ua-custom-amplifier",
-    "date": "2026-12-06",
+    "date": "2026-10-27",
     "area": "Server Customizations",
     "type": "New Feature",
     "title": "UA Damage Amplifier",
-    "summary": "The server features an Unreal Arena edition of the Damage Amplifier with custom visual branding. Added to the changelog today; original implementation date not recorded."
+    "summary": "The server features an Unreal Arena edition of the Damage Amplifier with custom visual branding."
   }
 ]
