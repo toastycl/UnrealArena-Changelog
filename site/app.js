@@ -1,0 +1,7 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el};
+let entries=[];
+function render(){const q=$('search').value.toLowerCase().trim();const a=$('area').value,t=$('type').value;const visible=entries.filter(e=>(!a||e.area===a)&&(!t||e.type===t)&&(!q||[e.title,e.summary,e.area,e.type].join(' ').toLowerCase().includes(q)));$('status').textContent=visible.length+' update'+(visible.length===1?'':'s');$('feed').replaceChildren();for(const e of visible){const card=make('article','');card.dataset.area=e.area;const meta=make('div','','meta');const date=make('time',new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(e.date+'T00:00:00Z')));date.dateTime=e.date;meta.append(date,make('span',e.area,'badge'),make('span',e.type,'badge kind'));card.append(meta,make('h2',e.title),make('p',e.summary));$('feed').append(card)}if(!visible.length)$('feed').append(make('p','No matching updates.'))}
+for(const id of ['search','area','type'])$(id).addEventListener(id==='search'?'input':'change',render);
+fetch('updates.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{entries=data;for(const [id,key] of [['area','area'],['type','type']])for(const value of [...new Set(entries.map(e=>e[key]))].sort()){const opt=make('option',value);opt.value=value;$(id).append(opt)}render()}).catch(()=>{$('status').textContent='Updates could not be loaded. Please try again later.'});
