@@ -38,5 +38,149 @@
     "type": "Improvement",
     "title": "Flag carrier HUD",
     "summary": "The HUD now displays flag-carrier area information."
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#1",
+    "date": "2026-10-21",
+    "area": "RankedBOT",
+    "type": "Maintenance",
+    "title": "Development and release quality checks",
+    "summary": "Added automated testing, release preparation and contribution guidelines. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#2",
+    "date": "2026-10-22",
+    "area": "RankedBOT",
+    "type": "Bug Fix",
+    "title": "Reliable /last command",
+    "summary": "Corrected match-history lookups and handling of missing results. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#3",
+    "date": "2026-10-25",
+    "area": "RankedBOT",
+    "type": "Improvement",
+    "title": "Queue inactivity and match results",
+    "summary": "Introduced a three-hour inactivity timeout for individual queue entries and improved reliability of match-result announcements, including ELO changes. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#4",
+    "date": "2026-10-27",
+    "area": "RankedBOT",
+    "type": "Improvement",
+    "title": "Map and server preferences",
+    "summary": "Improved preference commands and map selection, and added archived-map management to preserve match history. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#5",
+    "date": "2026-10-27",
+    "area": "RankedBOT",
+    "type": "Maintenance",
+    "title": "Installation and deployment documentation",
+    "summary": "Added a practical setup and maintenance guide for the RankedBOT project. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#6",
+    "date": "2026-10-30",
+    "area": "RankedBOT",
+    "type": "Bug Fix",
+    "title": "Accurate teammate win rates",
+    "summary": "Excluded rejected match scores from teammate statistics to prevent incorrect draws and win rates. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#7",
+    "date": "2026-11-02",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Custom queue timeout: /autoremove",
+    "summary": "Players can set a custom waiting timeout of 1–180 minutes without affecting matches that have already started. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#9",
+    "date": "2026-11-02",
+    "area": "RankedBOT",
+    "type": "Bug Fix",
+    "title": "More reliable server-ready announcements",
+    "summary": "Improved server-ready notifications and made the joining deadline easier to read. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#10",
+    "date": "2026-11-05",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Safe administrative PUG simulations",
+    "summary": "Added a simulation mode for testing match setup without affecting player ratings, statistics or map rotation. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#11",
+    "date": "2026-11-05",
+    "area": "RankedBOT",
+    "type": "Bug Fix",
+    "title": "Map statistics accuracy",
+    "summary": "Rebuilt map win-rate statistics from recent valid PUGs and prevented duplicate participation counts. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#12",
+    "date": "2026-11-11",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Vote to reroll a map",
+    "summary": "Added /reroll voting so teams can choose an alternative map before a match starts. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#14",
+    "date": "2026-11-28",
+    "area": "RankedBOT",
+    "type": "Bug Fix",
+    "title": "Simulated PUG readiness",
+    "summary": "Corrected simulated match handling to avoid misleading server-ready notifications. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#17",
+    "date": "2026-11-28",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Audited ELO corrections",
+    "summary": "Added controlled administrative rating adjustments for affected matches, with confirmation and audit history. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#19",
+    "date": "2026-11-28",
+    "area": "RankedBOT",
+    "type": "Improvement",
+    "title": "PUG promotion and Final Call",
+    "summary": "Refreshed promotion messages and introduced a Final Call when only a few players are missing. (Merged into the project.)"
+  },
+  {
+    "id": "toastycl/rankedbot-unrealarena#20",
+    "date": "2026-11-28",
+    "area": "RankedBOT",
+    "type": "New Feature",
+    "title": "Live server status: /queryserver",
+    "summary": "Added a Discord command to check current UT99 server status, map, scores, players and spectators. (Merged into the project.)"
+  },
+  {
+    "id": "scriptom/gameeventspublisher#2",
+    "date": "2026-10-28",
+    "area": "Game Server",
+    "type": "Bug Fix",
+    "title": "Game event encoding reliability",
+    "summary": "Improved escaping of game event data. (Merged into the project.)"
+  },
+  {
+    "id": "scriptom/gameeventspublisher#4",
+    "date": "2026-11-18",
+    "area": "Game Server",
+    "type": "Bug Fix",
+    "title": "Player name compatibility",
+    "summary": "Corrected game-event encoding for player names containing accented and special characters. (Merged into the project.)"
+  },
+  {
+    "id": "utstats-data-collection-2026-12-06",
+    "date": "2026-12-06",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "UTStats data collection update",
+    "summary": "Deployed an update to UTStats to improve match data collection."
   }
 ]
