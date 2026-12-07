@@ -1,6 +1,6 @@
 import json, os, re, pathlib, urllib.request, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","PUGBOT","AimTrainer","Website","Infrastructure"}
+AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","OmniView Caster Edition","PUGBOT","AimTrainer","Website","Infrastructure"}
 TYPES = {"New Feature","Improvement","Bug Fix","Balance","Infrastructure","Maintenance","Removed"}
 def validate(note, ident):
     fields = ("date","area","type","title","summary")

@@ -198,5 +198,13 @@
     "type": "New Feature",
     "title": "UA Damage Amplifier",
     "summary": "The server features an Unreal Arena edition of the Damage Amplifier with custom visual branding."
+  },
+  {
+    "id": "omniview-caster-ed-v2.2",
+    "date": "2026-10-25",
+    "area": "OmniView Caster Edition",
+    "type": "Improvement",
+    "title": "OmniViewCTF – Caster Edition v2.2",
+    "summary": "Live weapon and ammunition information in the compact spectator HUD, with automatic trimming of long names. Earlier v2.1 added frameless Player Cam, configurable first-/third-person view, Jump Boots charge, improved chat and kill feed, and scoreboards for up to 16 players per team. v2.0 introduced the caster-focused HUD, independent Player Cam, Player Compare, MVP Focus, smart item timers and Last Capture. Original OmniView4CTF by Waylander / double_u; Caster Edition by ToastyCL."
   }
 ]

@@ -18,7 +18,7 @@ Include this block in a PR body and apply labels only after production confirmat
 {"date":"2026-12-06","area":"RankedBOT","type":"Improvement","title":"Example player-facing title","summary":"Example public description."}
 ```
 
-Only the fields in this block are published. Never include internal hostnames, secrets, personal information or private links. Add `internal` to suppress a PR. A scheduled job scans approved repositories; a manual run is also available. Entries with the same ID are deduplicated; a manual entry may override an automated entry by matching its generated ID (`owner/repo#number`).
+Only the fields in this block are published. Never include internal hostnames, secrets, personal information or private links. Add `internal` to suppress a PR. The build scans approved repositories on pushes to main or manual runs. Entries with the same ID are deduplicated; a manual entry may override an automated entry by matching its generated ID (`owner/repo#number`).
 
-Categories: RankedBOT, Game Server, Maps, Server Customizations, PUGBOT, AimTrainer, Website, Infrastructure.
+Categories: RankedBOT, Game Server, Maps, Server Customizations, OmniView Caster Edition, PUGBOT, AimTrainer, Website, Infrastructure.
 Types: New Feature, Improvement, Bug Fix, Balance, Infrastructure, Maintenance, Removed.
