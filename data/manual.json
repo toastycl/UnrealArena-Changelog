@@ -181,7 +181,8 @@
     "area": "Maps",
     "type": "Balance",
     "title": "CTF-MangoLokoo-UA competitive balance",
-    "summary": "Revised item placement: removed mid-map spawn points and side pads, and balanced health vial distribution with four vials in each base."
+    "summary": "Revised item placement: removed mid-map spawn points and side pads, and balanced health vial distribution with four vials in each base.",
+    "download": "downloads/CTF-MangoLokoo-UA_v4Viales.zip"
   },
   {
     "id": "ua-custom-flags",
@@ -205,6 +206,7 @@
     "area": "OmniView Caster Edition",
     "type": "Improvement",
     "title": "OmniViewCTF – Caster Edition v2.2",
-    "summary": "Live weapon and ammunition information in the compact spectator HUD, with automatic trimming of long names. Earlier v2.1 added frameless Player Cam, configurable first-/third-person view, Jump Boots charge, improved chat and kill feed, and scoreboards for up to 16 players per team. v2.0 introduced the caster-focused HUD, independent Player Cam, Player Compare, MVP Focus, smart item timers and Last Capture. Original OmniView4CTF by Waylander / double_u; Caster Edition by ToastyCL."
+    "summary": "Live weapon and ammunition information in the compact spectator HUD, with automatic trimming of long names. Earlier v2.1 added frameless Player Cam, configurable first-/third-person view, Jump Boots charge, improved chat and kill feed, and scoreboards for up to 16 players per team. v2.0 introduced the caster-focused HUD, independent Player Cam, Player Compare, MVP Focus, smart item timers and Last Capture. Original OmniView4CTF by Waylander / double_u; Caster Edition by ToastyCL.",
+    "download": "https://github.com/toastycl/OmniViewCTF-CasterED/releases/tag/v2.2"
   }
 ]

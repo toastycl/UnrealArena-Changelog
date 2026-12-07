@@ -1,4 +1,4 @@
-import json, os, re, pathlib, urllib.request, datetime
+import json, os, re, pathlib, urllib.request, datetime, hashlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","OmniView Caster Edition","PUGBOT","AimTrainer","Website","Infrastructure"}
 TYPES = {"New Feature","Improvement","Bug Fix","Balance","Infrastructure","Maintenance","Removed"}
@@ -36,6 +36,17 @@ def main():
         ident=note["id"]
         if not isinstance(ident,str) or not ident: raise ValueError("Missing ID")
         merged[ident]=validate(note,ident)
+        if "download" in note:
+            url=note["download"]
+            if not isinstance(url,str) or not (re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/(?:tag/[A-Za-z0-9_.-]+|download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)",url) or re.fullmatch(r"downloads/[A-Za-z0-9_.-]+\.zip",url)):
+                raise ValueError("Invalid public download link")
+            merged[ident]["download"]=url
+    target=ROOT/"site/downloads/CTF-MangoLokoo-UA_v4Viales.zip"
+    target.parent.mkdir(parents=True,exist_ok=True)
+    archive=b"".join((ROOT/f"data/downloads/mangolokoo.part{i}").read_bytes() for i in range(3))
+    if hashlib.sha256(archive).hexdigest()!="7689e4a38d801a6c9d27cbe8f2e68f989c47ea0e262ba3c6fbee621834668471":
+        raise ValueError("Map archive checksum mismatch")
+    target.write_bytes(archive)
     # Exclude entries not intended for the public feed.
     for ident in ("toastycl/rankedbot-unrealarena#10", "toastycl/rankedbot-unrealarena#14"):
         merged.pop(ident, None)
