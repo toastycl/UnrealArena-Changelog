@@ -1,5 +1,14 @@
 [
   {
+    "id": "omniview-caster-ed-v2.3",
+    "date": "2026-12-07",
+    "area": "OmniView Caster Edition",
+    "type": "New Feature",
+    "title": "OmniViewCTF – Caster Edition v2.3",
+    "summary": "Casters can set up a tournament series of up to five maps, track live flag captures and keep results between maps. An amber scoreboard row marks the player on camera, and the kill feed can show both players’ team colors. Free Spect keeps player names clear of the AMP and BELT panels. Optional server packages add per-weapon accuracy, confirmed headshots and a persistent respawn timer for the custom Unreal Arena AMP.",
+    "download": "https://github.com/toastycl/OmniViewCTF-CasterED/releases/download/v2.3/OmniViewCTF_CasterED_v2.3.zip"
+  },
+  {
     "id": "welcome-logo",
     "date": "2026-12-03",
     "area": "Server Customizations",
