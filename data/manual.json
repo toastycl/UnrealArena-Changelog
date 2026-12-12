@@ -1,5 +1,13 @@
 [
   {
+    "id": "ranked-weapon-accuracy-2026-12-12",
+    "date": "2026-12-12",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "Ranked servers — Weapon accuracy statistics",
+    "summary": "Ranked servers have been updated to track accuracy for individual weapons. Weapon accuracy will now be available in the match statistics for all ranked matches played from this update onward. Previously played matches are not affected."
+  },
+  {
     "id": "omniview-caster-ed-v2.3",
     "date": "2026-12-07",
     "area": "OmniView Caster Edition",
