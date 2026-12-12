@@ -9,6 +9,15 @@ class DiscordTests(unittest.TestCase):
         return patch.multiple(d, read_state=unittest.mock.DEFAULT, save_state=unittest.mock.DEFAULT,
                               deliver=unittest.mock.DEFAULT, github=unittest.mock.DEFAULT)
 
+    def test_bootstrap_latest_only(self):
+        older = dict(ENTRY, id="older", date="2026-12-01")
+        with patch.dict(d.os.environ, {"DISCORD_MODE":"bootstrap","GITHUB_SHA":"abc","DISCORD_CHANGELOG_WEBHOOK":"dummy"}), patch("discord_notify.pathlib.Path.read_text", return_value=__import__("json").dumps([ENTRY,older])), self.run_mode("bootstrap", None) as m:
+            m["read_state"].return_value=(None,None)
+            m["save_state"].return_value="newsha"
+            d.main()
+            m["deliver"].assert_called_once_with(ENTRY)
+            self.assertEqual(m["save_state"].call_args.args[0], {"older":"baseline","example":"sent"})
+
     def test_payload(self):
         p = d.payload(ENTRY)
         self.assertEqual(p["allowed_mentions"], {"parse":[]})
