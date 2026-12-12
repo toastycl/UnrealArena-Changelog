@@ -7,7 +7,7 @@ on:
       discord_mode:
         description: Discord delivery mode
         type: choice
-        options: [preview, baseline, publish]
+        options: [preview, baseline, publish, auto]
         default: preview
 permissions:
   contents: write
@@ -46,5 +46,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCORD_CHANGELOG_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
-          DISCORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_mode || (vars.DISCORD_CHANGELOG_ENABLED == 'false' && 'preview' || 'bootstrap') }}
+          DISCORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_mode != 'auto' && inputs.discord_mode || (vars.DISCORD_CHANGELOG_ENABLED == 'false' && 'preview' || 'bootstrap') }}
         run: python3 scripts/discord_notify.py
