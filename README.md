@@ -22,3 +22,16 @@ Only the fields in this block are published. Never include internal hostnames, s
 
 Categories: RankedBOT, Game Server, Maps, Server Customizations, OmniView Caster Edition, PUGBOT, AimTrainer, Website, Infrastructure.
 Types: New Feature, Improvement, Bug Fix, Balance, Infrastructure, Maintenance, Removed.
+
+## Discord delivery
+
+Discord uses only the generated public feed after successful Pages deployment. The webhook URL is stored in the repository Actions secret `DISCORD_CHANGELOG_WEBHOOK`; do not put it in code or logs.
+
+Activation:
+1. Merge the integration PR. The first successful main push initializes the historical baseline and sends only the newest public entry.
+2. Future main pushes publish only unseen IDs. Manual runs default to preview; choose publish explicitly to deliver pending new entries.
+3. Set the Actions repository variable `DISCORD_CHANGELOG_ENABLED` to `false` to pause automatic sending. Unset it or set it to true to resume.
+
+The `discord-changelog-state` branch stores delivery statuses by stable ID, not webhook credentials or message bodies. Do not delete or reset it. Editing a previously seen entry does not repost it. No schedule is added. The existing Pages concurrency group serializes delivery.
+
+If an entry remains pending (for example, after a network failure or interrupted run), inspect the Discord channel before changing its ledger status. If the message exists, mark its ID sent; if definitely absent, remove only that pending ID and run publish again. Never reset the entire ledger. A failure stops further delivery rather than risking duplicate messages. Setting the variable to false stops automatic sends but preserves history.
