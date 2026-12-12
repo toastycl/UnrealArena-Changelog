@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test Discord notification logic
+        run: python3 -m unittest discover -s scripts -p 'test_discord_notify.py'
       - name: Build approved updates
         env:
           CHANGELOG_REPOS: ${{ vars.CHANGELOG_REPOS }}
@@ -44,5 +46,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCORD_CHANGELOG_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
-          DISCORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_mode || (vars.DISCORD_CHANGELOG_ENABLED == 'true' && 'publish' || 'preview') }}
+          DISCORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_mode || (vars.DISCORD_CHANGELOG_ENABLED == 'false' && 'preview' || 'bootstrap') }}
         run: python3 scripts/discord_notify.py
