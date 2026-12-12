@@ -64,7 +64,7 @@ def main():
     mode = os.environ.get("DISCORD_MODE", "preview")
     entries = json.loads(pathlib.Path("site/updates.json").read_text())
     state, sha = read_state()
-    if mode == "baseline":
+    if mode == "baseline" or (mode == "bootstrap" and state is None):
         if state is not None:
             raise RuntimeError("Baseline already initialized; refusing reset")
         try:
@@ -73,9 +73,14 @@ def main():
             if exc.code != 422:
                 raise
             github("/git/ref/heads/" + STATE_BRANCH)
-        save_state({e["id"]: "baseline" for e in entries}, None)
-        print("Baseline initialized without sending any messages.")
-        return
+        historical = entries[1:] if mode == "bootstrap" else entries
+        state = {e["id"]: "baseline" for e in historical}
+        sha = save_state(state, None)
+        print("Baseline initialized without sending historical messages.")
+        if mode == "baseline":
+            return
+    if mode == "bootstrap":
+        mode = "publish"
     if state is None:
         if mode == "preview":
             print("No baseline yet. Initialize before enabling delivery.")
