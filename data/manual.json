@@ -1,5 +1,13 @@
 [
   {
+    "id": "toastycl/rankedbot-unrealarena#25",
+    "date": "2026-12-12",
+    "area": "RankedBOT",
+    "type": "Improvement",
+    "title": "Ranked bans — PUG-based penalties",
+    "summary": "Ranked bans now count played PUGs instead of time. Late: 1 PUG; No show: 2; Rule violation: 3, plus one for each previous rule violation in the last 60 days. The bans list also celebrates a clean community when no bans are active."
+  },
+  {
     "id": "ranked-weapon-accuracy-2026-12-12",
     "date": "2026-12-12",
     "area": "Game Server",
