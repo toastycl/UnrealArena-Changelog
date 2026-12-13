@@ -1,7 +1,17 @@
 import json, os, re, pathlib, urllib.request, datetime, hashlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","OmniView Caster Edition","PUGBOT","AimTrainer","Website","Infrastructure"}
+AREAS = {"RankedBOT","Game Server","Maps","Server Customizations","OmniView Caster Edition","PUGBOT","Website","Infrastructure"}
 TYPES = {"New Feature","Improvement","Bug Fix","Balance","Infrastructure","Maintenance","Removed"}
+EXCLUDED_REPO = "toastycl/aimtrainer-ut99"
+
+def excluded(note, ident):
+    if not isinstance(note, dict):
+        raise ValueError("Invalid public note")
+    if ident.lower().split("#", 1)[0] == EXCLUDED_REPO:
+        return True
+    return any("aimtrainer" in str(note.get(field, "")).lower()
+               for field in ("area", "title", "summary", "download"))
+
 def validate(note, ident):
     fields = ("date","area","type","title","summary")
     if not isinstance(note, dict) or not all(isinstance(note.get(k), str) and note[k].strip() for k in fields):
@@ -20,6 +30,8 @@ def main():
     merged = {}
     for repo in filter(None, (r.strip() for r in os.environ.get("CHANGELOG_REPOS","").split(","))):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo): raise ValueError("Invalid repository")
+        if repo.lower() == EXCLUDED_REPO:
+            continue
         page=1
         while True:
             prs=api(f"/repos/{repo}/pulls?state=closed&per_page=100&page={page}")
@@ -29,12 +41,16 @@ def main():
                 blocks=re.findall(r"^\x60\x60\x60changelog\s*\n(.*?)\n\x60\x60\x60\s*$",pr.get("body") or "",re.M|re.S)
                 if len(blocks)!=1: continue
                 ident=f"{repo.lower()}#{pr['number']}"
-                merged[ident]=validate(json.loads(blocks[0]),ident)
+                note = json.loads(blocks[0])
+                if not excluded(note, ident):
+                    merged[ident]=validate(note,ident)
             if len(prs)<100: break
             page+=1
     for note in json.loads((ROOT/"data/manual.json").read_text()):
         ident=note["id"]
         if not isinstance(ident,str) or not ident: raise ValueError("Missing ID")
+        if excluded(note, ident):
+            continue
         merged[ident]=validate(note,ident)
         if "download" in note:
             url=note["download"]
