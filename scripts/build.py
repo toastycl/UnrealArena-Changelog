@@ -52,6 +52,11 @@ def main():
         if excluded(note, ident):
             continue
         merged[ident]=validate(note,ident)
+        if "release_notes" in note:
+            notes=note["release_notes"]
+            if not isinstance(notes,list) or not 1 <= len(notes) <= 100 or not all(isinstance(item,str) and item.strip() and len(item) <= 1000 for item in notes):
+                raise ValueError("Invalid public release notes")
+            merged[ident]["release_notes"]=notes
         if "download" in note:
             url=note["download"]
             if not isinstance(url,str) or not (re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/(?:tag/[A-Za-z0-9_.-]+|download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)",url) or re.fullmatch(r"downloads/[A-Za-z0-9_.-]+\.zip",url)):
