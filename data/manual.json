@@ -1,5 +1,21 @@
 [
   {
+    "id": "ace-1.4h-2026-12-20",
+    "date": "2026-12-20",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "ACE 1.4h — Enhanced anti-cheat protection",
+    "summary": "All Unreal Arena game servers have been updated to ACE 1.4h. Memory checking has been enabled alongside Code Injection Detection to help detect unauthorized external software interfering with UT99 and further strengthen competitive integrity."
+  },
+  {
+    "id": "igplus-netcode-2026-12-20",
+    "date": "2026-12-20",
+    "area": "Game Server",
+    "type": "Improvement",
+    "title": "IG+ — Netcode update",
+    "summary": "All Unreal Arena game servers have been updated to the latest published IG+ netcode release to keep the servers up to date and support the best possible online gameplay experience."
+  },
+  {
     "id": "toastycl/rankedbot-unrealarena#25",
     "date": "2026-12-12",
     "area": "RankedBOT",
